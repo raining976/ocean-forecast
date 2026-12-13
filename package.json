@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "predev": "node scripts/build-forecast-index.mjs",
+    "prebuild": "node scripts/build-forecast-index.mjs"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.0.1",

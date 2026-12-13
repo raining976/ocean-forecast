@@ -195,6 +195,15 @@
     }
   },
   "realTimeForecast": {
+    "loadingImages": "正在读取预报图片…",
+    "indexError": "预报图片列表加载失败，请刷新重试。",
+    "noImages": "这一类别的预报图片尚未发布。",
+    "issued": "预报发布日期：{date}",
+    "play": "播放",
+    "pause": "暂停",
+    "forecastDate": "预报日期",
+    "globeError": "地球视图加载失败，请检查浏览器是否支持 WebGL。",
+    "frameError": "这张预报图片加载失败。",
     "future14Days": "未来14日",
     "future12Months": "未来12月"
   }

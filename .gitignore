@@ -28,3 +28,6 @@ dist-ssr
 # Auto generated types
 src/auto-imports.d.ts
 src/components.d.ts
+
+# Generated forecast index
+/public/forecast/index.json

@@ -14,7 +14,7 @@
                 </span>
             </div>
             <ul class="mobile-nav-list">
-                <router-link :to="item.link" v-for="item in [...leftList, ...rightList]" :key="item.name"
+                <router-link :to="item.link" v-for="item in leftList" :key="item.name"
                     @click="isMobileMenuOpen = false">
                     <li class="mobile-nav-item" :class="{ active: route.path === item.link }">
                         {{ item.name }}
@@ -29,8 +29,8 @@
 
         <!-- 导航栏1 -->
         <ul class="navList desktop-only">
-            <router-link :to="item.link" v-for="item, index in leftList" :key="item.name">
-                <li class="navItem" :class="{ active: index === activeNavIndex }">
+            <router-link :to="item.link" v-for="item in leftList" :key="item.name">
+                <li class="navItem active">
                     {{ item.name }}
                 </li>
             </router-link>
@@ -41,14 +41,7 @@
                 {{ t('nav.titleEn') }}
             </h3>
         </div>
-        <!-- 导航栏2 -->
-        <ul class="navList desktop-only">
-            <router-link :to="item.link" v-for="item, index in rightList" :key="item.name">
-                <li class="navItem" :class="{ active: index === activeNavIndex - leftList.length }">
-                    {{ item.name }}
-                </li>
-            </router-link>
-        </ul>
+        <div class="navList desktop-only" aria-hidden="true"></div>
         <div class="lang-switch desktop-only">
             <b-dropdown v-model="locale" aria-role="list" position="is-bottom-left">
                 <template #trigger>
@@ -74,48 +67,10 @@ const route = useRoute();
 const { t, locale } = useI18n();
 const isMobileMenuOpen = ref(false);
 
-// 左边的list
-const leftList = computed(() => [
-    {
-        name: t('nav.realTimeForecast'),
-        link: '/real-time-forecast',
-    },
-    // {
-    //     name: t('nav.forecastTest'),
-    //     link: '/forecast-test',
-    // },
-    {
-        name: t('nav.routePlanning'),
-        link:"/route-planning"
-    }
-]);
-
-// 右边的list
-const rightList = computed(() => [
-    {
-        name: t('nav.modelInterpreter'),
-        link: '/model-interpreter',
-    },
-    {
-        name: t('nav.dynamicAnalysis'),
-        link: '/dynamic-analysis',
-    },
-]);
-
-// 计算当前激活的导航索引
-const activeNavIndex = computed(() => {
-    const path = route.path;
-    const index1 = leftList.value.findIndex(item => item.link === path);
-    const index2 = rightList.value.findIndex(item => item.link === path);
-
-    if (index1 !== -1) {
-        return index1;
-    } else if (index2 !== -1) {
-        return index2 + leftList.value.length; // 右边的索引需要加上左边的长度
-    } else {
-        return -1; // 没有匹配项
-    }
-});
+const leftList = computed(() => [{
+    name: t('nav.realTimeForecast'),
+    link: '/real-time-forecast',
+}]);
 </script>
 
 <style lang="scss" scoped>

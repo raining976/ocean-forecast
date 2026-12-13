@@ -199,6 +199,15 @@
     }
   },
   "realTimeForecast": {
+    "loadingImages": "Loading forecast images…",
+    "indexError": "Could not load the forecast list. Refresh to try again.",
+    "noImages": "No forecast images have been published for this view yet.",
+    "issued": "Issued: {date}",
+    "play": "Play",
+    "pause": "Pause",
+    "forecastDate": "Forecast date",
+    "globeError": "The globe could not load. Check whether your browser supports WebGL.",
+    "frameError": "This forecast image could not be loaded.",
     "future14Days": "Future 14 Days",
     "future12Months": "Future 12 Months"
   }

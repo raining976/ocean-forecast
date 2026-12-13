@@ -3,19 +3,12 @@
     <AppNav />
     <div class="content">
       <router-view />
-      <!-- 加载动画 -->
-      <b-loading :is-full-page="false" v-model="rtForecastStore.isLoading" :can-cancel="true"></b-loading>
-      <!-- /加载动画 -->
     </div>
     <AppFooter />
 
   </div>
 </template>
-<script setup>
-import { useRTForecastStore } from '@/store'
-const rtForecastStore = useRTForecastStore();
 
-</script>
 
 <style scoped lang="scss">
 .app-container {
@@ -37,6 +30,7 @@ const rtForecastStore = useRTForecastStore();
     background-size: cover;
     background-position: center;
     z-index: 1;
+    pointer-events: none;
   }
 
   &::after {
